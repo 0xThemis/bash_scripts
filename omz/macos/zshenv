@@ -1,0 +1,23 @@
+# macOS only, sourced by ../zshenv.
+() {
+  # Take precedence over the system tools.
+  local -a preferred=(
+    "$HOME/.bb"
+    /opt/homebrew/opt/grep/libexec/gnubin
+    "$HOME/.bun/bin"
+    "$HOME/Library/Python/3.9/bin"
+    "$HOME/.elan/bin"
+    /usr/local/bin
+  )
+  # Newest node installed by nvm, for shells that do not load nvm itself.
+  local -a newest_node=("$HOME"/.nvm/versions/node/*/bin(NnOn[1]))
+  local -a fallback=(
+    /Library/TeX/texbin
+    /opt/homebrew/bin
+    $newest_node
+    /Applications/Ghostty.app/Contents/MacOS
+    "$HOME/.foundry/bin"
+    "$HOME/.nargo/bin"
+  )
+  path=(${preferred:|path} $path $fallback)
+}

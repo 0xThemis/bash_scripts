@@ -1,0 +1,20 @@
+# macOS only, sourced by ../zshrc.
+path=("$HOME/Library/Python/3.9/bin" $path)
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+export NARGO_HOME="$HOME/.nargo"
+
+export BUN_INSTALL="$HOME/.bun"
+[ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
+
+# Login shells move the system directories to the front of PATH after .zshenv
+# has run, so put the tools that override them first again.
+path=("$HOME/.bb" /opt/homebrew/opt/grep/libexec/gnubin "$BUN_INSTALL/bin" $path)
+
+export CC=clang
+export CXX=clang++
+
+ulimit -n 2048

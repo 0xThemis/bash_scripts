@@ -1,32 +1,16 @@
 # Read by every zsh, including scripts and other non-interactive shells.
-. "$HOME/.cargo/env"
 
 # Keep only the first occurrence of each PATH entry.
 typeset -U path PATH
 
 () {
-  # Take precedence over the system tools.
-  local -a preferred=(
-    "$HOME/.bb"
-    /opt/homebrew/opt/grep/libexec/gnubin
-    "$HOME/.bun/bin"
-    "$HOME/Library/Python/3.9/bin"
-    "$HOME/.atuin/bin"
-    "$HOME/.elan/bin"
-    /usr/local/bin
-  )
-  # Newest node installed by nvm, for shells that do not load nvm itself.
-  local -a newest_node=("$HOME"/.nvm/versions/node/*/bin(NnOn[1]))
-  local -a fallback=(
-    /Library/TeX/texbin
-    /opt/homebrew/bin
-    $newest_node
-    /Applications/Ghostty.app/Contents/MacOS
-    "$HOME/.foundry/bin"
-    "$HOME/.local/bin"
-    "$HOME/.nargo/bin"
-  )
-  # Only add preferred entries that are not inherited, so that a parent shell's
-  # ordering (for example an activated virtualenv) is kept.
-  path=(${preferred:|path} $path $fallback)
+  local -a tools=("$HOME/.atuin/bin" "$HOME/.cargo/bin")
+  # Only add entries that are not inherited, so that a parent shell's ordering
+  # (for example an activated virtualenv) is kept.
+  path=(${tools:|path} $path "$HOME/.local/bin")
 }
+
+# %x is this file; :A follows the symlink from the home directory to the repo.
+if [[ $OSTYPE == darwin* ]]; then
+  source "${${(%):-%x}:A:h}/macos/zshenv"
+fi
