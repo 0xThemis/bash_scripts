@@ -102,17 +102,29 @@ source $ZSH/oh-my-zsh.sh
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-fpath=(~/.local/share/zsh-completions $fpath)
-autoload -Uz compinit
-compinit -u
-
-export PATH="$PATH:$HOME/.local/bin"
 
 . "$HOME/.atuin/bin/env"
-
 eval "$(atuin init zsh --disable-up-arrow)"
-export PATH="/Users/nieddu/Library/Python/3.9/bin:$PATH"
 
 alias python="python3"
 ssh-add -l | grep -q "$(ssh-keygen -lf ~/.ssh/id_ed25519.pub | awk '{print $2}')" || ssh-add ~/.ssh/id_ed25519
 
+path=("$HOME/Library/Python/3.9/bin" $path)
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+export NARGO_HOME="$HOME/.nargo"
+
+export BUN_INSTALL="$HOME/.bun"
+[ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
+
+# Login shells move the system directories to the front of PATH after .zshenv
+# has run, so put the tools that override them first again.
+path=("$HOME/.bb" /opt/homebrew/opt/grep/libexec/gnubin "$BUN_INSTALL/bin" $path)
+
+export CC=clang
+export CXX=clang++
+
+ulimit -n 2048
