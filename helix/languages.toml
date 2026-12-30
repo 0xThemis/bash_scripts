@@ -1,3 +1,14 @@
+use-grammars = { only = ["rust", "c", "cpp", "solidity", "noir"] }
+
+[[grammar]]
+name = "noir"
+# Local checkout for testing new features. Previous source:
+# source = { git = "https://github.com/0xThemis/tree-sitter-noir", rev = "782930d9e12ef7b0fef378ca9bd150a7a90630bb" }
+source = { path = "/Users/nieddu/repos/tree-sitter-noir" }
+
+[language-server.merge-conflict-assistant]
+command = "merge-conflict-assistant"
+
 [language-server.codebook]
 command = "codebook-lsp"
 args = ["serve"]
@@ -5,13 +16,65 @@ args = ["serve"]
 [language-server.rust-analyzer.config.check]
 command = "clippy"
 
+[language-server.rust-analyzer.config.cargo]
+features = "all"
+
+[language-server.rust-analyzer.config.procMacro.ignored]
+ark-ff-macros = ["to_sign_and_limbs"]
+
+[language-server.rust-analyzer.config.diagnostics]
+disabled = ["proc-macro-disabled"]
+
 [language-server.rust-analyzer.config.files]
 watcher = "server"
 
+[language-server.noir-lsp]
+command = "nargo"
+args = ["lsp"]
+config = { provideFormatter = true }
+documentFormatting = true
+document-highlight = "rust"
+
+[language-server.solidity-language-server]
+command = "solidity-language-server"
+args = ["--stdio"]
+
 [[language]]
 name = "rust"
-language-servers = [ "rust-analyzer", "codebook" ]
+language-servers = ["rust-analyzer", "codebook", "merge-conflict-assistant"]
+
+[[language]]
+name = "toml"
+language-servers = ["tombi", "codebook", "merge-conflict-assistant"]
+auto-format = true
+
+[[language]]
+name = "just"
+auto-format = true
+
+[[language]]
+name = "circom"
+language-servers = ["codebook", "merge-conflict-assistant"]
 
 [[language]]
 name = "markdown"
-language-servers = [ "codebook" ]
+language-servers = ["codebook", "merge-conflict-assistant"]
+
+[[language]]
+name = "solidity"
+language-servers = [
+  "solidity-language-server",
+  "codebook",
+  "merge-conflict-assistant"
+]
+auto-format = true
+
+[[language]]
+name = "noir"
+file-types = ["nr"]
+scope = "source.noir"
+language-servers = ["noir-lsp", "codebook", "merge-conflict-assistant"]
+grammar = "noir"
+comment-token = "//"
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 4, unit = "    " }
